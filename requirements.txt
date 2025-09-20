@@ -1,0 +1,7 @@
+Flask==2.2.3  # Downgrade Flask to a stable version
+Werkzeug==2.2.3  # Downgrade Werkzeug to a stable version
+requests
+mysqlclient
+python-dotenv
+flask_sqlalchemy
+pymysql

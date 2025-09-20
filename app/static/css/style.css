@@ -1,0 +1,15 @@
+/* Custom overrides for captive portal */
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Form container shadow */
+.form-card {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Button hover */
+.btn-primary:hover {
+  background-color: #2563eb; /* darker blue */
+}

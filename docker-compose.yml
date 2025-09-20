@@ -1,0 +1,31 @@
+
+services:
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: portal
+    volumes:
+      - db_data:/var/lib/mysql  # Use named volume to persist database data
+    ports:
+      - "3306:3306"
+
+  app:
+    build: .
+    environment:
+      - FLASK_DEBUG=1
+      - SQLALCHEMY_DATABASE_URI=mysql+pymysql://root:root@db/portal  # Make sure the host is 'db' (the service name)
+      - UNIFI_URL=https://192.168.1.4:8443
+      - UNIFI_USER=akshay@gmail.com
+      - UNIFI_PASS=akshay
+      - UNIFI_SITE=default
+      - FLASK_ENV=development
+    volumes:
+      - .:/app  # Mount current directory to /app in the container
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db  # Ensure that the app waits for the db to be ready before starting
+
+volumes:
+  db_data:
